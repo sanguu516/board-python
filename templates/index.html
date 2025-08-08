@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <title>SocialBridge</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- 🔹 상단 네비게이션 바 -->
+  <header class="main-header">
+    <div class="nav-logo">SocialBridge</div>
+    <nav class="nav-links">
+    <div class="nav-search">
+  <input type="text" placeholder="검색어 입력">
+  <button class="search-icon" aria-label="검색"></button>
+</div>
+      <a href="/chat">채팅방</a>
+      <a href="#">커뮤니티</a>
+      <a href="#">문의</a>
+      <a href="/login">로그인</a>
+      <a href="/register">회원가입</a>
+  </nav>
+</header>
+
+    </nav>
+  </header>
+
+  <!-- 🔹 히어로 타이틀 -->
+  <section class="hero fade-in">
+    <h1 class="site-title">SocialBridge</h1>
+    <p class="subtitle">사회 커뮤니케이션 플랫폼</p>
+  </section>
+
+  <!-- 🔹 소개 카드 -->
+  <section class="container fade-in">
+    <h2 class="section-title">우리는 이런 플랫폼입니다</h2>
+    <div class="card-container">
+      <div class="card">
+        <h3>정책 토론</h3>
+        <p>다양한 의견과 아이디어를 제시하고 소통할 수 있는 공간입니다.</p>
+      </div>
+      <div class="card">
+        <h3>소통의 장</h3>
+        <p>서로를 존중하는 분위기에서 토론을 합니다.</p>
+      </div>
+      <div class="card">
+        <h3>투명한 운영</h3>
+        <p>정확한 팩트와 커뮤니티 자율성을 기반으로 운영됩니다.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 배너 -->
+  <section class="banner fade-in">
+    <div class="text-box">
+      <h3>정확한 정보로 대화하세요</h3>
+      <p>가짜 뉴스에 휘둘리지 않고, 근거 있는 주장으로 신뢰를 만들어 갑니다.</p>
+    </div>
+    <img src="images/뉴스.png" alt="정확한 정보 배너 이미지">
+
+  </section>
+
+  <!-- 🔹 최신 뉴스 -->
+  <section class="container fade-in">
+    <h2 class="section-title">최신 뉴스</h2>
+    <div class="news-container">
+      <div class="news-card">
+        <img src="images/소통.png" alt="뉴스1">
+        <div class="content">
+          <h4>다양한 대담</h4>
+          <p>다양한 연령층과의 소통을 통해 생생한 이야기를 들어보세요.</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="images/프로젝트.png" alt="뉴스2">
+        <div class="content">
+          <h4>정책 공론화 프로젝트</h4>
+          <p>회원들이 직접 참여하는 정책 아이디어 제안!</p>
+        </div>
+      </div>
+      <div class="news-card">
+        <img src="images/캠페인.png" alt="뉴스3">
+        <div class="content">
+          <h4>소셜 커뮤니케이션 캠페인</h4>
+          <p>온라인 커뮤니케이션 캠페인을 확인해보세요.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 🔹 푸터 -->
+  <footer>
+    © 2025 SocialBridge
+  </footer>
+
+  <!-- 🔹 섹션 등장 애니메이션 -->
+  <script>
+    const fadeEls = document.querySelectorAll('.fade-in');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, {
+      threshold: 0.1
+    });
+
+    fadeEls.forEach(el => observer.observe(el));
+  </script>
+
+</body>
+</html>

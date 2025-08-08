@@ -1,16 +1,12 @@
 from flask import Flask
+from views import main_views 
+from views import chat_views
 
 app = Flask(__name__)
 
-
-# @문법을 데코레이터라고해 
-@app.route("/")
-def home():
-    return "Hello, Flask!"
-
-@app.route("/login")
-def login():
-    return "safsadf"
+# Blueprint 등록
+app.register_blueprint(main_views.bp)
+app.register_blueprint(chat_views.bp)
 
 
 if __name__ == "__main__":
